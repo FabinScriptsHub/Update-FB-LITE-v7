@@ -1,0 +1,756 @@
+task.wait(1)
+
+print("========================================")
+print("🔋 FabinScripts lite v7 Carregado")
+print("👨‍💻 Criadores:")
+print("👉 FabinScripts")
+print("👉 LineX")
+print("👉 Lala")
+print("========================================")
+
+pcall(function()
+  game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "🚀 FB LITE v7",
+    Text = "🔋 Script Iniciado Com Sucesso!",
+    Duration = 7
+  })
+end)
+
+task.wait(2)
+
+pcall(function()
+  game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "Criadores Oficiais 👨‍💻",
+    Text = "FabinScripts, LineX & Lala",
+    Duration = 5
+  })
+end)
+
+local player = game.Players.LocalPlayer
+local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local Terrain = workspace:FindFirstChildOfClass("Terrain")
+
+local noclip = false
+
+RunService.Stepped:Connect(function()
+  if noclip and player.Character then
+    for _, v in pairs(player.Character:GetDescendants()) do
+      if v:IsA("BasePart") then
+        v.CanCollide = false
+      end
+    end
+  end
+end)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "HubBase"
+gui.Parent = game.CoreGui
+gui.ResetOnSpawn = false
+
+local logo = Instance.new("TextButton")
+logo.Parent = gui
+logo.Size = UDim2.new(0, 50, 0, 50)
+logo.Position = UDim2.new(0, 20, 0.5, -25)
+logo.BackgroundColor3 = Color3.fromRGB(20, 60, 20)
+logo.Text = "FB"
+logo.TextColor3 = Color3.fromRGB(0, 255, 0)
+logo.Font = Enum.Font.Arcade
+logo.TextSize = 22
+
+local RunService = game:GetService("RunService")
+
+local t = 0
+
+RunService.RenderStepped:Connect(function()
+	t += 0.005 -- mais suave
+
+	local r = math.sin(t) * 0.5 + 0.5
+	local g = math.sin(t + 2) * 0.5 + 0.5
+	local b = math.sin(t + 4) * 0.5 + 0.5
+
+	logo.TextColor3 = Color3.new(r, g, b)
+end)
+
+local logoGradient = Instance.new("UIGradient")
+logoGradient.Parent = logo
+
+local t = 0
+
+RunService.RenderStepped:Connect(function()
+	t += 0.01
+
+	logoGradient.Rotation = (t * 120) % 360
+
+	logoGradient.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromHSV(t % 1, 1, 1)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromHSV((t + 0.3) % 1, 1, 1)),
+		ColorSequenceKeypoint.new(1, Color3.fromHSV((t + 0.6) % 1, 1, 1)),
+	})
+end)
+
+Instance.new("UICorner", logo).CornerRadius = UDim.new(1, 0)
+
+local ls = Instance.new("UIStroke", logo)
+ls.Color = Color3.fromRGB(0, 100, 0)
+ls.Thickness = 2
+
+logo.Active = true
+logo.Draggable = true
+
+local main = Instance.new("Frame")
+main.Parent = gui
+main.Size = UDim2.new(0, 400, 0, 260)
+main.Position = UDim2.new(0.5, -200, 0.5, -130)
+main.BackgroundColor3 = Color3.fromRGB(15, 40, 15)
+main.BorderSizePixel = 0
+main.Visible = false
+main.Active = true
+main.Draggable = true
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+
+local stroke = Instance.new("UIStroke", main)
+stroke.Color = Color3.fromRGB(0, 255, 0)
+stroke.Thickness = 2
+
+local title = Instance.new("TextLabel")
+title.Parent = main
+title.Text = "FB LITE v7"
+title.Size = UDim2.new(1, 0, 0, 35)
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(0, 255, 0)
+title.Font = Enum.Font.SourceSans
+title.TextSize = 21
+
+local t = 0
+
+title.TextColor3 = Color3.new(1,1,1)
+
+local gradient = Instance.new("UIGradient")
+gradient.Parent = title
+
+RunService.RenderStepped:Connect(function()
+	t += 0.01
+
+	gradient.Offset = Vector2.new(
+		math.sin(t * 2) * 0.4,
+		math.cos(t * 1.5) * 0.2
+	)
+
+	gradient.Rotation = math.sin(t) * 180
+
+	gradient.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromHSV(t % 1, 1, 1)),
+		ColorSequenceKeypoint.new(0.3, Color3.fromHSV((t + 0.2) % 1, 1, 1)),
+		ColorSequenceKeypoint.new(0.6, Color3.fromHSV((t + 0.4) % 1, 1, 1)),
+		ColorSequenceKeypoint.new(1, Color3.fromHSV((t + 0.6) % 1, 1, 1)),
+	})
+end)
+
+function createCategory(name, x, y)
+  local label = Instance.new("TextLabel")
+  label.Parent = main
+  label.Text = name
+  label.Position = UDim2.new(0, x, 0, y)
+  label.Size = UDim2.new(0, 200, 0, 18)
+  label.BackgroundTransparency = 1
+  label.TextColor3 = Color3.fromRGB(0, 255, 0)
+  label.Font = Enum.Font.Arcade
+  label.TextSize = 13
+end
+
+local function AntiLag(removeSkins)
+task.spawn(function()
+
+pcall(function()
+settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level01
+end)
+
+pcall(function()
+if Terrain then
+Terrain.WaterWaveSize = 0
+Terrain.WaterWaveSpeed = 0
+Terrain.WaterReflectance = 0
+Terrain.WaterTransparency = 1
+end
+end)
+
+pcall(function()
+Lighting.GlobalShadows = false
+Lighting.Brightness = 0.7
+Lighting.FogEnd = 9e9
+end)
+
+for _,v in ipairs(Lighting:GetChildren()) do
+if v:IsA("PostEffect") or v:IsA("Sky") or v:IsA("Atmosphere") then
+v:Destroy()
+end
+end
+
+for i,v in ipairs(workspace:GetDescendants()) do
+pcall(function()
+
+if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") then    
+v:Destroy()    
+end    
+
+if v:IsA("ParticleEmitter") then v.Enabled = false end    
+if v:IsA("Trail") then v.Enabled = false end    
+if v:IsA("Smoke") or v:IsA("Fire") then v.Enabled = false end    
+
+if v:IsA("Decal") then v:Destroy() end    
+if v:IsA("Texture") then v:Destroy() end  
+if v:IsA("SurfaceAppearance") then
+  v:Destroy()
+end  
+
+if v:IsA("BasePart") then    
+v.Material = Enum.Material.SmoothPlastic    
+v.CastShadow = false    
+v.Reflectance = 0    
+end    
+    
+if v:IsA("Beam") then v:Destroy() end        
+
+if v:IsA("Sound") then v:Destroy() end    
+
+if i % 500 == 0 then task.wait() end    
+end)
+end
+
+pcall(function()
+    player.CameraMinZoomDistance = 0.5
+    player.CameraMaxZoomDistance = 50
+end)
+
+pcall(function()
+settings().Rendering.FrameRateManager = Enum.FrameRateManagerMode.Fixed
+end)
+
+for _,plr in ipairs(game.Players:GetPlayers()) do
+if plr.Character then
+for _,charObj in ipairs(plr.Character:GetDescendants()) do
+
+if charObj:IsA("Accessory") then charObj:Destroy() end    
+
+if removeSkins then    
+if charObj:IsA("Shirt") or charObj:IsA("Pants") or charObj:IsA("ShirtGraphic") then charObj:Destroy() end    
+if charObj:IsA("CharacterMesh") then charObj:Destroy() end    
+if charObj:IsA("SpecialMesh") then charObj.TextureId = "" end    
+if charObj:IsA("Decal") then charObj:Destroy() end    
+end    
+
+end    
+end
+end
+
+if removeSkins then
+for _, npc in ipairs(workspace:GetDescendants()) do
+pcall(function()
+if npc:IsA("Model") and npc:FindFirstChildOfClass("Humanoid") and not game.Players:GetPlayerFromCharacter(npc) then
+for _, obj in ipairs(npc:GetDescendants()) do
+if obj:IsA("Shirt") or obj:IsA("Pants") or obj:IsA("ShirtGraphic") then obj:Destroy() end
+if obj:IsA("CharacterMesh") then obj:Destroy() end
+if obj:IsA("Decal") then obj:Destroy() end
+if obj:IsA("Texture") then obj:Destroy() end
+if obj:IsA("SpecialMesh") then obj.TextureId = "" end
+if obj:IsA("MeshPart") then obj.TextureID = "" end
+end
+end
+end)
+end
+end
+
+if Terrain then
+Terrain.Decoration = false
+end
+
+task.spawn(function()
+while true do
+task.wait(5)
+collectgarbage("collect")
+end
+end)
+
+for _, v in pairs(game:GetDescendants()) do
+    pcall(function()
+
+        if v:IsA("Explosion") then
+            v:Destroy()
+        end
+
+        if v:IsA("Beam") or v:IsA("Sound") then
+            v:Destroy()
+        end
+
+        if v:IsA("Animator") or v:IsA("AnimationController") then
+            v:Destroy()
+        end
+
+if v:IsA("SelectionBox") or v:IsA("BoxHandleAdornment") then
+    v:Destroy()
+end
+
+        if v:IsA("BlurEffect")
+        or v:IsA("BloomEffect")
+        or v:IsA("ColorCorrectionEffect")
+        or v:IsA("DepthOfFieldEffect")
+        or v:IsA("SunRaysEffect") then
+            v:Destroy()
+        end
+
+        if v:IsA("ScreenGui") or v:IsA("BillboardGui") or v:IsA("SurfaceGui") then
+            v:Destroy()
+        end
+
+    end)
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+  if v:IsA("BasePart") and v.Material == Enum.Material.Neon then
+    v.Material = Enum.Material.SmoothPlastic
+  end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+  if v:IsA("SpecialMesh") then
+    v.TextureId = ""
+  end
+end
+
+local sky = game:GetService("Lighting"):FindFirstChildOfClass("Sky")
+if sky then
+  sky.SkyboxBk = ""
+  sky.SkyboxDn = ""
+  sky.SkyboxFt = ""
+  sky.SkyboxLf = ""
+  sky.SkyboxRt = ""
+  sky.SkyboxUp = ""
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+  if v:IsA("BasePart") and v.Size.Magnitude < 1 then
+    v.Transparency = 1
+  end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+  if v:IsA("BasePart") then
+    v.Color = Color3.fromRGB(100, 100, 100)
+  end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("RopeConstraint") 
+    or v:IsA("RodConstraint") 
+    or v:IsA("SpringConstraint") then
+        v:Destroy()
+    end
+end
+
+for _, v in pairs(game:GetDescendants()) do
+    if v:IsA("ScrollingFrame") then
+        v.CanvasSize = UDim2.new(0,0,0,0)
+    end
+end
+
+for _, v in pairs(game:GetDescendants()) do
+    if v:IsA("Frame") and v.BackgroundTransparency == 1 then
+        v.Visible = false
+    end
+end
+
+for _, v in pairs(game:GetService("Lighting"):GetChildren()) do
+    if v:IsA("Atmosphere") then
+        v:Destroy()
+    end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("BasePart") then
+        v.TopSurface = Enum.SurfaceType.Smooth
+        v.BottomSurface = Enum.SurfaceType.Smooth
+    end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("Clouds") then
+        v.Enabled = false
+    end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("Decal") or v:IsA("Texture") then
+        v.Transparency = 0.5 -- alivia render
+    end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("BasePart") then
+        v.AssemblyAngularVelocity = Vector3.new(0,0,0)
+    end
+end
+
+pcall(function()
+    game:GetService("ContentProvider"):ClearCache()
+end)
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("Model") and #v:GetChildren() == 0 then
+        v:Destroy()
+    end
+end
+
+for _, v in pairs(game:GetDescendants()) do
+    if v:IsA("Tool") then
+        v.TextureId = ""
+    end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("Clouds") then
+        v.Enabled = false
+    end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("PointLight") or v:IsA("SpotLight") or v:IsA("SurfaceLight") then
+        v.Range = math.min(v.Range, 16)
+    end
+end
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("BasePart") then
+        v.CustomPhysicalProperties = nil
+    end
+end
+
+for _, plr in pairs(game.Players:GetPlayers()) do
+    if plr.Character then
+        local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+        if hum then
+            for _, track in pairs(hum:GetPlayingAnimationTracks()) do
+                if track.Name:lower():find("emote") then
+                    track:Stop()
+                end
+            end
+        end
+    end
+end
+
+game.DescendantAdded:Connect(function(v)
+    if v:IsA("AnimationTrack") then
+        if v.Name:lower():find("emote") then
+            task.wait()
+            pcall(function()
+                v:Stop()
+            end)
+        end
+    end
+end)
+
+for _, plr in pairs(game.Players:GetPlayers()) do
+    if plr.Character then
+        local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+        if hum then
+            hum:SetStateEnabled(Enum.HumanoidStateType.Emotes, false)
+        end
+    end
+end
+
+for _, v in pairs(game:GetDescendants()) do
+    if v:IsA("Animation") then
+        if v.Name:lower():find("emote") then
+            v:Destroy()
+        end
+    end
+end
+
+pcall(function()
+    settings().Physics.DisableCSGv2 = true
+end)
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("Beam") then
+        v.Enabled = false
+    end
+end
+
+local Lighting = game:GetService("Lighting")
+
+local function removerEstrelas()
+    local sky = Lighting:FindFirstChildOfClass("Sky")
+    if sky then
+        sky.StarCount = 0
+        
+        sky.SkyboxBk = ""
+        sky.SkyboxDn = ""
+        sky.SkyboxFt = ""
+        sky.SkyboxLf = ""
+        sky.SkyboxRt = ""
+        sky.SkyboxUp = ""
+    end
+end
+
+removerEstrelas()
+
+Lighting.ChildAdded:Connect(function(v)
+    if v:IsA("Sky") then
+        task.wait()
+        removerEstrelas()
+    end
+end)
+
+for _, v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+    if v:IsA("BasePart") then
+        v.Reflectance = 0
+        v.Material = Enum.Material.SmoothPlastic
+    end
+end
+
+game.Players.LocalPlayer.CharacterAdded:Connect(function(char)
+    task.wait(1)
+    for _, v in pairs(char:GetDescendants()) do
+        if v:IsA("BasePart") then
+            v.Reflectance = 0
+            v.Material = Enum.Material.SmoothPlastic
+        end
+    end
+end)
+
+local RunService = game:GetService("RunService")
+
+RunService:BindToRenderStep("FPSLimiter", Enum.RenderPriority.Last.Value, function()
+    task.wait(1/60)
+end)
+
+pcall(function()
+    settings().Physics.PhysicsEnvironmentalThrottle = Enum.EnviromentalPhysicsThrottle.Disabled
+end)
+
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("Attachment") then
+        if #v:GetChildren() > 3 then
+            for _, child in pairs(v:GetChildren()) do
+                if child:IsA("ParticleEmitter") then
+                    child.Rate = 5
+                end
+            end
+        end
+    end
+end
+
+end)
+end
+
+local Players = game:GetService("Players")
+
+local espEnabled = false
+local espList = {}
+
+local function applyESP(char)
+    if not char then return end
+
+    if char:FindFirstChild("RGB_ESP") then
+        char.RGB_ESP:Destroy()
+    end
+
+    local highlight = Instance.new("Highlight")
+    highlight.Name = "RGB_ESP"
+    highlight.FillTransparency = 0.5
+    highlight.OutlineTransparency = 0
+    highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    highlight.Parent = char
+
+    table.insert(espList, highlight)
+end
+
+local function clearESP()
+    for _, h in pairs(espList) do
+        if h and h.Parent then
+            h:Destroy()
+        end
+    end
+    espList = {}
+end
+
+local function toggleESP()
+    espEnabled = not espEnabled
+
+    if espEnabled then
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr ~= Players.LocalPlayer then
+
+                if plr.Character then
+                    applyESP(plr.Character)
+                end
+
+                plr.CharacterAdded:Connect(function(char)
+                    if espEnabled then
+                        applyESP(char)
+                    end
+                end)
+            end
+        end
+
+    else
+        clearESP()
+    end
+end
+
+RunService.Heartbeat:Connect(function()
+    if not espEnabled then return end
+
+    local hue = (tick() * 0.3) % 1
+    local color = Color3.fromHSV(hue, 1, 1)
+
+    for _, h in pairs(espList) do
+        if h and h.Parent then
+            h.FillColor = color
+            h.OutlineColor = color
+        end
+    end
+end)
+
+local function createButton(text, x, y)
+  local button = Instance.new("TextButton")
+  button.Parent = main
+  button.Position = UDim2.new(0, x, 0, y)
+  button.Size = UDim2.new(0, 200, 0, 35)
+  button.BackgroundColor3 = Color3.fromRGB(30, 60, 30)
+  button.Text = ""
+
+  Instance.new("UICorner", button).CornerRadius = UDim.new(0, 8)
+
+  local stroke = Instance.new("UIStroke", button)
+  stroke.Color = Color3.fromRGB(0, 255, 0)
+  stroke.Thickness = 2
+
+  local label = Instance.new("TextLabel")
+  label.Parent = button
+  label.Text = text
+  label.BackgroundTransparency = 1
+  label.Size = UDim2.new(1, -20, 1, 0)
+  label.Position = UDim2.new(0, 10, 0, 0)
+  label.Font = Enum.Font.Arcade
+  label.TextColor3 = Color3.fromRGB(0, 255, 0)
+  label.TextSize = 14
+  label.TextXAlignment = Enum.TextXAlignment.Left
+
+  button.MouseButton1Click:Connect(function()
+
+    if text == "Anti Lag Max" then
+      AntiLag(true)
+
+    elseif text == "Esp Player" then
+      toggleESP()
+      
+    elseif text == "Speed Player" then
+      if player.Character and player.Character:FindFirstChild("Humanoid") then
+        player.Character.Humanoid.WalkSpeed = 50
+      end
+
+    elseif text == "Infinite Jump" then
+      UIS.JumpRequest:Connect(function()
+        player.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+      end)
+
+    elseif text == "NoClip" then
+      noclip = not noclip
+    end
+
+  end)
+end
+
+createCategory("Menu Principal", 20, 40)
+createCategory("Menu Extras", 180, 40)
+
+createButton("Anti Lag Max", 20, 60)
+createButton("Esp Player", 20, 100)
+createButton("Speed Player", 180, 60)
+createButton("Infinite Jump", 180, 100)
+createButton("NoClip", 180, 140)
+
+local footer = Instance.new("Frame")
+footer.Parent = main
+footer.Size = UDim2.new(1, -30, 0, 50)
+footer.Position = UDim2.new(0, 15, 1, -60)
+footer.BackgroundColor3 = Color3.fromRGB(20, 60, 20)
+
+Instance.new("UICorner", footer).CornerRadius = UDim.new(0, 10)
+
+local fs = Instance.new("UIStroke", footer)
+fs.Color = Color3.fromRGB(0, 255, 0)
+fs.Thickness = 2
+
+local version = Instance.new("TextLabel")
+version.Parent = footer
+version.BackgroundTransparency = 1
+version.Position = UDim2.new(0, 15, 0, 15)
+version.Size = UDim2.new(0, 120, 0, 20)
+version.TextColor3 = Color3.new(1, 1, 1)
+version.Font = Enum.Font.Arcade
+version.TextSize = 14
+version.Text = "Versão: 7.1.0"
+
+local pessoas = Instance.new("TextLabel")
+pessoas.Parent = footer
+pessoas.BackgroundTransparency = 1
+pessoas.Position = UDim2.new(0, 150, 0, 15)
+pessoas.Size = UDim2.new(0, 200, 0, 20)
+pessoas.Font = Enum.Font.Arcade
+pessoas.TextSize = 14
+pessoas.TextColor3 = Color3.new(1, 1, 1)
+
+local function atualizarPessoas()
+  pessoas.Text = "Online: " .. #game.Players:GetPlayers()
+end
+
+task.spawn(function()
+  while true do
+    task.wait(1)
+    atualizarPessoas()
+  end
+end)
+
+local hub = Instance.new("TextLabel")
+hub.Parent = footer
+hub.BackgroundTransparency = 1
+hub.Position = UDim2.new(0.75, 0, 0, 15)
+hub.Size = UDim2.new(0, 120, 0, 20)
+hub.Text = "🇧🇷"
+hub.Font = Enum.Font.Arcade
+hub.TextColor3 = Color3.fromRGB(0, 255, 0)
+hub.TextSize = 17
+
+logo.MouseButton1Click:Connect(function()
+  main.Visible = not main.Visible
+end)
+
+local autoLoopIniciado = false
+local AUTO_ANTILAG_ATIVO = false
+
+local autoLoopIniciado = false
+local AUTO_ANTILAG_ATIVO = false
+
+local function iniciarAutoAntiLag()
+    if autoLoopIniciado then return end
+
+    autoLoopIniciado = true
+    AUTO_ANTILAG_ATIVO = true
+
+    task.spawn(function()
+        while AUTO_ANTILAG_ATIVO do
+            task.wait(120)
+
+            pcall(function()
+                AntiLag(true)
+            end)
+
+            print("Anti Lag Iniciado Novamente 🔥🚀")
+        end
+    end)
+end
